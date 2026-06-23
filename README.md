@@ -1,28 +1,47 @@
 # pi-scratch
 
-A standalone scratch-chat extension for [pi](https://github.com/earendil-works/pi-coding-agent).
+**A Pi extension that opens an isolated `/scratch` session for side-questions, so quick asks don't pollute your main thread.**
 
-Registers the `/scratch` slash command, which creates a new session file in
-`~/.pi/scratch/<timestamp>_<id>/` and switches to it. Useful for ephemeral
-chats that shouldn't pollute a project's session history.
+A side-question — "what's the syntax for X?" or "is this lib Y or Z?" — shouldn't drag your main session off-topic. `/scratch` drops you into a brand-new session in its own timestamped folder; `/resume` brings you back.
 
 ## Install
 
-Symlink or copy this directory into pi's user extensions folder:
-
 ```sh
-git clone git@github.com:ishironin/pi-scratch.git
-ln -s "$(pwd)/pi-scratch" ~/.pi/agent/extensions/scratch
+pi install npm:pi-scratch
 ```
 
 ## Usage
 
-In a pi TUI session:
+```sh
+# Each /scratch session lives in its own folder:
+$ ls ~/.pi/scratch/
+2026-06-23T19-02-44_7e8f9a0b/
+2026-06-23T19-15-22_c3d4e5f6/
+2026-06-23T19-32-11.612Z_a3f9b2c1/
 
-```
-/scratch
+# Hit a syntax question deep in a feature branch:
+pi
+> /scratch
+you: how do I revoke a JWT before exp?
+pi:  shortlist: blacklist, refresh-token rotation, short-lived tokens …
+> /resume           # back to your real session, untouched
 ```
 
-A new scratch session is created and you are switched into it. The composer
-is checked first; if it already has text, you are asked to confirm before
-discarding it.
+## How it works
+
+`/scratch` creates a new session at `~/.pi/scratch/<timestamp>_<id>/` and switches to it. If composer text is present, `/scratch` asks before discarding it.
+
+## Compared to
+
+- `pi --no-session` (built-in flag) — disables persistence for the whole run. `/scratch` is a per-command switch inside any session.
+- `pi-ephemeral` (npm) — toggles persistence on the current session file. `/scratch` always opens a brand-new isolated folder.
+- Claude Code `/btw` — a side-question that overlays onto your current session. `/scratch` opens a full session with its own folder, so the side-question can be revisited later.
+
+## Limitations
+
+- Scratch sessions are real files — old ones stay on disk until you `rm -rf ~/.pi/scratch/*`
+- No automatic naming or tagging (zero-config by design)
+
+## License
+
+[MIT](./LICENSE)

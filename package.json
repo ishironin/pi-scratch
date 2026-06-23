@@ -1,0 +1,50 @@
+{
+  "name": "pi-scratch",
+  "version": "0.1.0",
+  "description": "Pi extension that opens an isolated /scratch session for side-questions, so quick asks don't pollute your main thread.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "author": {
+    "name": "ishironin"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi",
+    "pi-coding-agent",
+    "ephemeral",
+    "slash-command",
+    "scratch",
+    "isolated-workspace"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ishironin/pi-scratch.git"
+  },
+  "homepage": "https://github.com/ishironin/pi-scratch#readme",
+  "bugs": {
+    "url": "https://github.com/ishironin/pi-scratch/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "scratch-workspace.ts",
+    "session-files.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
